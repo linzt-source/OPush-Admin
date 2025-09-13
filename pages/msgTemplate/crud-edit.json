@@ -1,0 +1,1227 @@
+{
+  "type": "page",
+  "title": "修改模板ID为「${params.id}」的消息模板信息",
+  "body": [
+    {
+      "title": "",
+      "actions": [
+        {
+          "label": "保存",
+          "type": "submit",
+          "level": "success"
+        }
+      ],
+      "body": [
+        {
+          "type": "fieldSet",
+          "title": "「基础配置」",
+          "collapsable": true,
+          "body": [
+            {
+              "type": "input-text",
+              "label": "模板名称",
+              "placeholder": "请输入「模板名称」",
+              "name": "name",
+              "size": "md",
+              "required": true
+            },
+            {
+              "type": "input-text",
+              "label": "模板业务方",
+              "placeholder": "请输入「模板业务方」",
+              "name": "proposer",
+              "size": "md",
+              "mode": "",
+              "description": "",
+              "required": true
+            },
+            {
+              "type": "radios",
+              "label": "接收者ID类型",
+              "name": "idType",
+              "options": [
+                {
+                  "label": "用户ID",
+                  "value": "10",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "设备号",
+                  "value": "20",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "手机号",
+                  "value": "30"
+                },
+                {
+                  "label": "邮箱地址",
+                  "value": "50"
+                },
+                {
+                  "label": "openId「小程序 / 服务号」",
+                  "value": "40"
+                },
+                {
+                  "label": "企业微信userId",
+                  "value": "60",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "钉钉userId",
+                  "value": "70",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "推送通知栏cid",
+                  "value": "80",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "飞书userId",
+                  "value": "90",
+                  "visibleOn": "0"
+                }
+              ],
+              "required": true
+            },
+            {
+              "type": "radios",
+              "label": "消息类型",
+              "name": "msgType",
+              "options": [
+                {
+                  "label": "通知类",
+                  "value": "10"
+                },
+                {
+                  "label": "营销类",
+                  "value": "20"
+                },
+                {
+                  "label": "验证码",
+                  "value": "30"
+                }
+              ],
+              "required": true
+            },
+            {
+              "type": "radios",
+              "label": "消息模板类型",
+              "name": "templateType",
+              "options": [
+                {
+                  "label": "定时",
+                  "value": "10"
+                },
+                {
+                  "label": "实时",
+                  "value": "20"
+                }
+              ],
+              "required": true
+            },
+            {
+              "type": "input-text",
+              "label": "cron表达式",
+              "name": "expectPushTime",
+              "size": "lg",
+              "visibleOn": "this.templateType == 10",
+              "clearValueOnHidden": false,
+              "visible": "",
+              "required": true,
+              "description": "&nbsp&nbsp&nbsp<font color=\"#008252\">生成cron表达式工具 ➢ <a href=\"https://www.matools.com/cron\" target=\"_blank\">https://www.matools.com/cron</a>&nbsp&nbsp，立即发送则填0「自动延迟8秒发送」</font>",
+              "placeholder": "立即发送则填0「自动延迟8秒发送」"
+            },
+            {
+              "type": "input-text",
+              "name": "timedSendCrowdFilePath",
+              "value": "${timedSendCrowdFilePath}",
+              "visibleOn": "this.templateType == 10",
+              "clearValueOnHidden": false,
+              "visible": "",
+              "required": true,
+              "readOnly": true,
+              "label": "人群文件路径",
+              "placeholder": "人群文件文件上传成功后自动填写「无须手动编辑」"
+            }
+          ],
+          "bodyClassName": "r-3x w-full text-lg r font-bold",
+          "className": ""
+        },
+        {
+          "type": "fieldSet",
+          "title": "「发送渠道配置」",
+          "collapsable": true,
+          "body": [
+            {
+              "name": "sendChannel",
+              "label": "发送渠道",
+              "type": "radios",
+              "options": [
+                {
+                  "label": "PUSH通知栏",
+                  "value": "20",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "短信",
+                  "value": "30"
+                },
+                {
+                  "label": "邮箱",
+                  "value": "40"
+                },
+                {
+                  "label": "微信小程序「订阅消息」",
+                  "value": "60"
+                },
+                {
+                  "label": "微信服务号「模板消息」",
+                  "value": "50"
+                },
+                {
+                  "label": "企业微信「应用消息」",
+                  "value": "70",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "企业微信「群机器人」",
+                  "value": "100",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "钉钉「群机器人」",
+                  "value": "80",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "钉钉「工作消息」",
+                  "value": "90",
+                  "visibleOn": "0"
+                },
+                {
+                  "label": "飞书「群机器人」",
+                  "value": "110",
+                  "visibleOn": "0"
+                }
+              ],
+              "required": true
+            },
+            {
+              "type": "select",
+              "label": "短信账号",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/30",
+              "visibleOn": "this.sendChannel == 30",
+              "description": "&nbsp&nbsp&nbsp<font color=\"#990000\">Auto ➢ 根据类型走系统流量配置</font>",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "name": "content",
+              "type": "input-text",
+              "label": "短信内容",
+              "required": true,
+              "visibleOn": "this.sendChannel == 30",
+              "mode": "",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}「暂支持6位验证码」"
+            },
+            {
+              "type": "input-text",
+              "label": "短信链接",
+              "name": "url",
+              "visibleOn": "this.sendChannel == 30",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "readOnly": true,
+              "placeholder": "可用占位符{$url}，最好输入「短链接」",
+              "placeholder": "暂不支持"
+            },
+            {
+              "type": "select",
+              "label": "服务号账号",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/50",
+              "visibleOn": "this.sendChannel == 50",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "select",
+              "label": "选择模板",
+              "name": "templateId",
+              "source": "/officialAccount/template/list?id=${sendAccount}",
+              "visibleOn": "this.sendChannel == 50",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg",
+              "initFetchOn": "data.sendAccount"
+            },
+            {
+              "type": "radios",
+              "name": "linkType",
+              "label": "跳转落地页",
+              "visibleOn": "this.sendChannel == 50",
+              "options": [
+                {
+                  "label": "Http / Https链接",
+                  "value": "10"
+                },
+                {
+                  "label": "微信小程序",
+                  "value": "20"
+                }
+              ],
+              "required": true
+            },
+            {
+              "type": "input-text",
+              "label": "发送链接",
+              "name": "url",
+              "required": true,
+              "visibleOn": "this.sendChannel == 50 && this.linkType==10",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$url}「海外帐号暂无跳转能力」"
+            },
+            {
+              "type": "select",
+              "label": "小程序",
+              "name": "miniProgramId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 50 && this.linkType==20",
+              "readOnly": true,
+              "placeholder": "暂不支持",
+              "size": "lg",
+              "clearValueOnHidden": true
+            },
+            {
+              "type": "input-text",
+              "label": "跳转链接",
+              "name": "path",
+              "required": true,
+              "visibleOn": "this.sendChannel == 50 && this.linkType==20",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "readOnly": true,
+              "placeholder": "可用占位符{$url}",
+              "placeholder": "可用占位符{$url}「暂不支持」"
+            },
+            {
+              "type": "select",
+              "label": "企业微信「机器人」",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/100",
+              "visibleOn": "this.sendChannel == 100",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "name": "sendType",
+              "label": "发送类型",
+              "type": "radios",
+              "options": [
+                {
+                  "label": "文本",
+                  "value": "10"
+                },
+                {
+                  "label": "图文",
+                  "value": "40"
+                },
+                {
+                  "label": "文件",
+                  "value": "60"
+                },
+                {
+                  "label": "markdown类型",
+                  "value": "80"
+                },
+                {
+                  "label": "图片",
+                  "value": "100"
+                }
+              ],
+              "visibleOn": "this.sendChannel == 100",
+              "clearValueOnHidden": false,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "input-text",
+              "label": "发送内容",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 100 && this.sendType == 10",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "input-text",
+              "label": "markdown",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 100 && this.sendType == 80",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "input-text",
+              "label": "图片base64",
+              "name": "base64",
+              "required": true,
+              "visibleOn": "this.sendChannel == 100 && this.sendType == 100",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "图片内容的base64编码"
+            },
+            {
+              "type": "input-text",
+              "label": "图片内容md5",
+              "name": "md5",
+              "required": true,
+              "visibleOn": "this.sendChannel == 100 && this.sendType == 100",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "在base64编码前的md5"
+            },
+            {
+              "type": "input-text",
+              "label": "文件Id",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 100 && this.sendType == 60",
+              "size": "lg",
+              "placeholder": "可用占位符{$mediaId}",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "input-table",
+              "name": "articles",
+              "addable": true,
+              "editable": true,
+              "visibleOn": "this.sendChannel == 100 && ( this.sendType == 40)",
+              "columns": [
+                {
+                  "name": "title",
+                  "label": "标题",
+                  "placeholder": "可用占位符{$title}"
+                },
+                {
+                  "name": "description",
+                  "label": "描述",
+                  "placeholder": "可用占位符{$description}"
+                },
+                {
+                  "name": "url",
+                  "label": "跳转链接",
+                  "placeholder": "可用占位符{$url}"
+                },
+                {
+                  "name": "picurl",
+                  "label": "图片链接",
+                  "placeholder": "可用占位符{$picurlURL}"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "label": "小程序账号",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/60",
+              "visibleOn": "this.sendChannel == 60",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "select",
+              "label": "选择模板",
+              "name": "templateId",
+              "source": "/miniProgram/template/list?id=${sendAccount}",
+              "visibleOn": "this.sendChannel == 60",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg",
+              "initFetchOn": "data.sendAccount"
+            },
+            {
+              "type": "input-text",
+              "label": "点击跳转链接",
+              "name": "page",
+              "required": true,
+              "visibleOn": "this.sendChannel == 60",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$url}「小程序内部页面」"
+            },
+            {
+              "type": "select",
+              "label": "飞书机器人",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/110",
+              "visibleOn": "this.sendChannel == 110",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "name": "sendType",
+              "label": "发送类型",
+              "type": "radios",
+              "options": [
+                {
+                  "label": "文本",
+                  "value": "10"
+                }
+              ],
+              "visibleOn": "this.sendChannel == 110",
+              "clearValueOnHidden": false,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "input-text",
+              "label": "飞书内容",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 110 && this.sendType ==10 ",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "input-text",
+              "label": "图片标识",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 110 && this.sendType ==100 ",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$mediaId}"
+            },
+            {
+              "type": "select",
+              "label": "推送账号",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/20",
+              "visibleOn": "this.sendChannel == 20",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "input-text",
+              "label": "推送标题",
+              "name": "title",
+              "visibleOn": "this.sendChannel == 20",
+              "size": "lg",
+              "required": true,
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$title}"
+            },
+            {
+              "name": "content",
+              "type": "input-text",
+              "label": "推送内容",
+              "required": true,
+              "visibleOn": "this.sendChannel == 20",
+              "mode": "",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "input-text",
+              "label": "推送链接",
+              "name": "url",
+              "required": true,
+              "visibleOn": "this.sendChannel == 20",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$url}"
+            },
+            {
+              "type": "select",
+              "label": "邮箱账号",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/40",
+              "visibleOn": "this.sendChannel == 40",
+              "description": "&nbsp&nbsp&nbsp<font color=\"#990000\">Auto ➢ 系统动态流量配置</font>",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "input-text",
+              "label": "邮件标题",
+              "name": "title",
+              "required": true,
+              "visibleOn": "this.sendChannel == 40",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$title}"
+            },
+            {
+              "type": "input-text",
+              "label": "邮件内容",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 40",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}「支持HTML」"
+            },
+            {
+              "type": "input-text",
+              "name": "localFilePath",
+              "visibleOn": "this.sendChannel == 40",
+              "clearValueOnHidden": false,
+              "visible": "",
+              "readOnly": true,
+              "label": "本地附件路径",
+              "placeholder": "本地附件上传成功后自动填写「无须手动编辑」"
+            },
+            {
+              "type": "input-text",
+              "label": "远程附件链接",
+              "name": "url",
+              "visibleOn": "this.sendChannel == 40",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$url}"
+            },
+            {
+              "type": "select",
+              "label": "企业微信应用",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/70",
+              "visibleOn": "this.sendChannel == 70",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "name": "sendType",
+              "label": "发送类型",
+              "type": "radios",
+              "options": [
+                {
+                  "label": "文本",
+                  "value": "10"
+                },
+                {
+                  "label": "语音",
+                  "value": "20"
+                },
+                {
+                  "label": "视频",
+                  "value": "30"
+                },
+                {
+                  "label": "图文",
+                  "value": "40"
+                },
+                {
+                  "label": "文本卡片",
+                  "value": "50"
+                },
+                {
+                  "label": "文件",
+                  "value": "60"
+                },
+                {
+                  "label": "markdown类型",
+                  "value": "80"
+                },
+                {
+                  "label": "图片",
+                  "value": "100"
+                }
+              ],
+              "visibleOn": "this.sendChannel == 70  ",
+              "clearValueOnHidden": false,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "input-text",
+              "label": "企业微信内容",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 10",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "input-text",
+              "label": "图片Id",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 100",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$mediaId}"
+            },
+            {
+              "type": "input-text",
+              "label": "语音Id",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 20",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$mediaId}"
+            },
+            {
+              "type": "input-text",
+              "label": "视频Id",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 30",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$mediaId}"
+            },
+            {
+              "type": "input-text",
+              "label": "文件Id",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 60",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$mediaId}"
+            },
+            {
+              "type": "input-text",
+              "label": "标题",
+              "name": "title",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 50",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$title}"
+            },
+            {
+              "type": "input-text",
+              "label": "描述详情",
+              "name": "description",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 50",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$description}"
+            },
+            {
+              "type": "input-text",
+              "label": "跳转链接",
+              "name": "url",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 50",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$url}"
+            },
+            {
+              "type": "input-table",
+              "name": "articles",
+              "addable": true,
+              "editable": true,
+              "visibleOn": "this.sendChannel == 70 && ( this.sendType == 40)",
+              "columns": [
+                {
+                  "name": "title",
+                  "label": "标题",
+                  "placeholder": "可用占位符{$title}"
+                },
+                {
+                  "name": "description",
+                  "label": "描述",
+                  "placeholder": "可用占位符{$description}"
+                },
+                {
+                  "name": "url",
+                  "label": "跳转链接",
+                  "placeholder": "可用占位符{$url}"
+                },
+                {
+                  "name": "picurl",
+                  "label": "图片链接",
+                  "placeholder": "可用占位符{$picurlURL}"
+                }
+              ]
+            },
+            {
+              "type": "input-text",
+              "label": "markdown",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 70 && this.sendType == 80",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "select",
+              "label": "钉钉群机器人",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/80",
+              "visibleOn": "this.sendChannel == 80",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "select",
+              "label": "钉钉应用",
+              "name": "sendAccount",
+              "source": "/account/queryByChannelType/90",
+              "visibleOn": "this.sendChannel == 90",
+              "clearValueOnHidden": true,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "name": "sendType",
+              "label": "发送类型",
+              "type": "radios",
+              "options": [
+                {
+                  "label": "文本「text」",
+                  "value": "10"
+                },
+                {
+                  "label": "语音「voice」",
+                  "value": "20"
+                },
+                {
+                  "label": "文件「file」",
+                  "value": "60"
+                },
+                {
+                  "label": "markdown类型「markdown」",
+                  "value": "80"
+                },
+                {
+                  "label": "图片「image」",
+                  "value": "100"
+                },
+                {
+                  "label": "链接消息「link」",
+                  "value": "110"
+                },
+                {
+                  "label": "卡片消息「action_card」",
+                  "value": "120"
+                },
+                {
+                  "label": "OA消息「oa」",
+                  "value": "130"
+                }
+              ],
+              "visibleOn": "this.sendChannel==90 ",
+              "clearValueOnHidden": false,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "name": "sendType",
+              "label": "发送类型",
+              "type": "radios",
+              "options": [
+                {
+                  "label": "文本「text」",
+                  "value": "10"
+                },
+                {
+                  "label": "图文「FeedCard」",
+                  "value": "40"
+                },
+                {
+                  "label": "markdown类型「markdown」",
+                  "value": "80"
+                },
+                {
+                  "label": "链接消息「links」",
+                  "value": "110"
+                },
+                {
+                  "label": "卡片消息「actionCard」",
+                  "value": "120"
+                }
+              ],
+              "visibleOn": "this.sendChannel == 80",
+              "clearValueOnHidden": false,
+              "required": true,
+              "size": "lg"
+            },
+            {
+              "type": "input-text",
+              "label": "钉钉标题",
+              "name": "title",
+              "required": true,
+              "visibleOn": "this.sendChannel == 80 && (this.sendType == 80 || this.sendType == 110 || this.sendType == 120 )",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$title}"
+            },
+            {
+              "type": "input-text",
+              "label": "钉钉发送内容",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 80 && (this.sendType == 10 || this.sendType == 80|| this.sendType == 110 || this.sendType == 120)",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "radios",
+              "label": "按钮布局",
+              "name": "btnOrientation",
+              "visibleOn": "this.sendChannel == 80 && (this.sendType == 120)",
+              "options": [
+                {
+                  "label": "按钮竖直排列",
+                  "value": "0"
+                },
+                {
+                  "label": "按钮横向排列",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "type": "input-table",
+              "name": "btns",
+              "addable": true,
+              "editable": true,
+              "visibleOn": "this.sendChannel == 80 && ( this.sendType == 120)",
+              "columns": [
+                {
+                  "name": "title",
+                  "label": "标题",
+                  "placeholder": "可用占位符{$title}"
+                },
+                {
+                  "name": "actionURL",
+                  "label": "跳转链接",
+                  "placeholder": "可用占位符{$actionURL}"
+                }
+              ]
+            },
+            {
+              "type": "input-text",
+              "label": "钉钉发送链接",
+              "name": "url",
+              "required": true,
+              "visibleOn": "this.sendChannel == 80 && ( this.sendType == 110)",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$url}"
+            },
+            {
+              "type": "input-text",
+              "label": "钉钉图片链接",
+              "name": "picUrl",
+              "visibleOn": "this.sendChannel == 80 && ( this.sendType == 110)",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$picUrl}"
+            },
+            {
+              "type": "input-table",
+              "name": "feedCards",
+              "addable": true,
+              "editable": true,
+              "visibleOn": "this.sendChannel == 80 && ( this.sendType == 40)",
+              "columns": [
+                {
+                  "name": "title",
+                  "label": "标题"
+                },
+                {
+                  "name": "messageURL",
+                  "label": "跳转链接"
+                },
+                {
+                  "name": "picURL",
+                  "label": "图片链接"
+                }
+              ]
+            },
+            {
+              "type": "input-text",
+              "label": "消息标题",
+              "name": "title",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && (this.sendType == 110 || this.sendType == 80 ||this.sendType == 120 )",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$title}"
+            },
+            {
+              "type": "input-text",
+              "label": "消息内容",
+              "name": "content",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && (this.sendType == 10 || this.sendType == 110 || this.sendType == 80 ||this.sendType == 120)",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$content}"
+            },
+            {
+              "type": "input-text",
+              "label": "语音Id",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 20",
+              "size": "lg",
+              "placeholder": "可用占位符{$mediaId}",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "input-text",
+              "label": "语音时长",
+              "name": "duration",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 20",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "正整数，小于60，表示音频时长"
+            },
+            {
+              "type": "input-text",
+              "label": "文件Id",
+              "name": "mediaId",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 60",
+              "size": "lg",
+              "placeholder": "可用占位符{$mediaId}",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "radios",
+              "label": "按钮布局",
+              "name": "btnOrientation",
+              "visibleOn": "this.sendChannel == 90 && (this.sendType == 120)",
+              "options": [
+                {
+                  "label": "按钮竖直排列",
+                  "value": "0"
+                },
+                {
+                  "label": "按钮横向排列",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "type": "input-table",
+              "name": "btns",
+              "addable": true,
+              "editable": true,
+              "visibleOn": "this.sendChannel == 90 && ( this.sendType == 120)",
+              "columns": [
+                {
+                  "name": "title",
+                  "label": "标题",
+                  "placeholder": "可用占位符{$title}"
+                },
+                {
+                  "name": "action_url",
+                  "label": "跳转链接",
+                  "placeholder": "可用占位符{$action_url}"
+                }
+              ]
+            },
+            {
+              "type": "input-text",
+              "label": "头部标题",
+              "name": "dingDingOaHeadTitle",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 130",
+              "size": "lg",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "input-text",
+              "label": "头部标题颜色",
+              "name": "dingDingOaHeadBgColor",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 130",
+              "size": "lg",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "input-text",
+              "label": "页面跳转链接",
+              "name": "url",
+              "required": true,
+              "visibleOn": "this.sendChannel == 90 && (this.sendType == 110 || this.sendType == 130)",
+              "size": "lg",
+              "clearValueOnHidden": false,
+              "placeholder": "可用占位符{$url}"
+            },
+            {
+              "type": "input-text",
+              "label": "正文标题",
+              "name": "dingDingOaTitle",
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 130",
+              "size": "lg",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "input-text",
+              "label": "正文内容",
+              "name": "dingDingOaContent",
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 130",
+              "size": "lg",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "input-text",
+              "label": "图片Id",
+              "name": "mediaId",
+              "visibleOn": "this.sendChannel == 90 && (this.sendType == 100 || this.sendType == 110|| this.sendType == 130)",
+              "size": "lg",
+              "placeholder": "可用占位符{$mediaId}",
+              "clearValueOnHidden": false
+            },
+            {
+              "type": "input-text",
+              "label": "作者名称",
+              "name": "dingDingOaAuthor",
+              "visibleOn": "this.sendChannel == 90 && this.sendType == 130",
+              "size": "lg",
+              "clearValueOnHidden": false
+            },
+            {
+              "name": "static",
+              "type": "static",
+              "label": "",
+              "value": "点击「放大镜」查看「发送渠道」对应「注意事项」",
+              "popOver": {
+                "body": [
+                  {
+                    "type": "tpl",
+                    "visibleOn": "this.sendChannel == 30",
+                    "tpl": "<font color=\"#990000\">短信发送渠道<font><br><font color=\"#6d28d9\">➢ 暂支持腾讯云 / UniSMS服务商「后续接入更多服务商，提高系统可用性」<br>➢ 暂支持发送6位验证码消息「后续开通通知类和营销类短信服务」<br>➢ 暂支持运营业务方实时 / 定时发送和技术业务方实时发送「后续实现技术业务方定时发送功能」<font>"
+                  },
+                  {
+                    "type": "tpl",
+                    "visibleOn": "this.sendChannel == 40",
+                    "tpl": "<font color=\"#990000\">邮箱发送渠道<font><br><font color=\"#6d28d9\">➢ 已支持通知类、营销类和验证码类邮件<br>➢ 暂支持单远程附件发送「后续实现本地附件发送功能和多附件发送功能」<br>➢ 暂支持运营业务方实时 / 定时发送和技术业务方实时发送「后续实现技术业务方定时发送功能」<font>"
+                  },
+                  {
+                    "type": "tpl",
+                    "visibleOn": "this.sendChannel == 60",
+                    "tpl": "<font color=\"#990000\">微信小程序「订阅消息」发送渠道<font><br><font color=\"#6d28d9\">➢ 暂支持运营业务方实时 / 定时发送和技术业务方实时发送「后续实现技术业务方定时发送功能」<br>➢ 支持订阅消息动态参数「下方订阅消息参数填入{$参数名}，技术业务方调用发送接口时参数名和<br>&nbsp&nbsp&nbsp&nbsp&nbsp参数值作为MessageParam参数中map参数的key-value传入」<font>"
+                  },
+                  {
+                    "type": "tpl",
+                    "visibleOn": "this.sendChannel == 50",
+                    "tpl": "<font color=\"#990000\">微信服务号「模板消息」发送渠道<font><br><font color=\"#6d28d9\">➢ 暂支持运营业务方实时 / 定时发送和技术业务方实时发送「后续实现技术业务方定时发送功能」<br>➢ 支持模板消息动态参数「下方模板消息参数填入{$参数名}，技术业务方调用发送接口时参数名和<br>&nbsp&nbsp&nbsp&nbsp&nbsp参数值作为MessageParam参数中map参数的key-value传入」<font>"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "service",
+              "schemaApi": "/officialAccount/detailTemplate?id=${sendAccount}&wxTemplateId=${templateId}",
+              "visibleOn": "this.sendChannel == 50",
+              "description": "<font color=\"#990000\">请点击「新增」填入文案</font>"
+            },
+            {
+              "type": "service",
+              "schemaApi": "/miniProgram/detailTemplate?id=${sendAccount}&wxTemplateId=${templateId}",
+              "visibleOn": "this.sendChannel == 60",
+              "description": "<font color=\"#990000\">请点击「新增」填入文案</font>"
+            }
+          ],
+          "className": "",
+          "bodyClassName": "r-3x w-full text-lg r font-bold"
+        }
+      ],
+      "type": "form",
+      "mode": "horizontal",
+      "affixFooter": true,
+      "panelClassName": "Panel--default",
+      "bodyClassName": "text-lg",
+      "redirect": "/crud/list",
+      "api": {
+        "url": "/messageTemplate/save",
+        "method": "post",
+        "requestAdaptor": "let jsonObj = {};\nlet content = JSON.parse(api.data.msgContent).content\nlet url = JSON.parse(api.data.msgContent).url\nlet title = JSON.parse(api.data.msgContent).title\nlet sendType = JSON.parse(api.data.msgContent).sendType\nlet picUrl = JSON.parse(api.data.msgContent).picUrl\nlet localFilePath = JSON.parse(api.data.msgContent).localFilePath\n// push通知栏\nif(api.data.sendChannel == '20'){\n\tjsonObj.content = content\n    jsonObj.url = url\n    jsonObj.title = title\n}\n// 短信\nif(api.data.sendChannel == '30'){\n    jsonObj.url = url\n    jsonObj.content = content\n}\n// 邮件\nif(api.data.sendChannel == '40'){\n    jsonObj.content = content\n    jsonObj.title = title\n    jsonObj.url = url\n    jsonObj.localFilePath = localFilePath\n}\n// 企业微信(应用消息)\nif (api.data.sendChannel == '70'){\n    // 文本、markdown类型\n    if (sendType == '10' || sendType =='80'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n\t}\n    // 图片、视频、语音、文件类型\n    if(sendType =='20' || sendType =='30' || sendType =='60' || sendType=='100'){\n\t    jsonObj.sendType = sendType\n        jsonObj.mediaId = api.data.mediaId\n\t}\n    // 文本卡片类型\n    if(sendType =='50'){\n\t\tjsonObj.sendType = sendType\n        jsonObj.title = title\n        jsonObj.url= url\n        jsonObj.description = api.data.description\n\t}\n    // 图文类型\n    if(sendType == '40'){\n\t\tjsonObj.sendType = sendType\n        jsonObj.articles = JSON.stringify(api.data.articles)\n\t}\n}\n// 企业微信(机器人)\nif (api.data.sendChannel == '100'){\n    // 文本类型\n    if (sendType == '10'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n\t}    \n\t// markdown类型\n    if (sendType == '80'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n\t}     \n\t// 图片类型\n    if (sendType == '100'){\n\t\tjsonObj.md5 = api.data.md5\n        jsonObj.base64 = api.data.base64\n        jsonObj.sendType = sendType    \n\t}\n\t// 文件类型\n    if (sendType == '60'){\n\t\tjsonObj.sendType = sendType\n        jsonObj.mediaId = api.data.mediaId\n\t}\n    // 图文类型\n    if(sendType == '40'){\n\t\tjsonObj.sendType = sendType\n        jsonObj.articles = JSON.stringify(api.data.articles)\n\t}\n}\n// 微信服务号\nif (api.data.sendChannel == '50'){\n    jsonObj.path = api.data.path\n    jsonObj.miniProgramId = api.data.miniProgramId\n    jsonObj.templateId = api.data.templateId\n    jsonObj.url = url\n    jsonObj.linkType = api.data.linkType\n    // 模板参数\n    jsonObj.officialAccountParam = JSON.stringify(api.data.officialAccountParam[0])\n}\n// 微信小程序\nif (api.data.sendChannel == '60'){\n    jsonObj.page = api.data.page\n    jsonObj.templateId = api.data.templateId\n    // 模板参数\n    jsonObj.miniProgramParam = JSON.stringify(api.data.miniProgramParam[0])\n}\n// 钉钉机器人\nif (api.data.sendChannel == '80'){\n    // 文本类型(text)\n    if (sendType == '10'){\n\t\tjsonObj.content = content\n\t\tjsonObj.sendType = sendType\n\t}\n    // 图文类型(FeedCard)\n    if (sendType == '40'){\n\t\tjsonObj.sendType = sendType\n        jsonObj.feedCards = JSON.stringify(api.data.feedCards)\n\t}\n    // markdown类型(markdown)\n    if (sendType == '80'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n        jsonObj.title = title\n\t}\n    // 链接类型(link)\n    if (sendType == '110'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n        jsonObj.title = title\n        jsonObj.picUrl = picUrl\n        jsonObj.url = url\n\t}\n    // 卡片跳转(actionCard)\n    if (sendType == '120'){\n\t\tjsonObj.title = title\n        jsonObj.content = content\n        jsonObj.btnOrientation = api.data.btnOrientation\n        jsonObj.btns = JSON.stringify(api.data.btns)\n        jsonObj.sendType = sendType\n\t}\n}\n// 钉钉工作消息\nif (api.data.sendChannel == '90'){\n    // 文本类型\n    if (sendType == '10'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n\t}\n    // 语音类型\n    if (sendType == '20'){\n\t\tjsonObj.sendType = sendType\n        jsonObj.duration = api.data.duration\n        jsonObj.mediaId = api.data.mediaId\n\t}\n    // 文件类型 || 图片类型\n    if (sendType == '60' || sendType == '100'){\n\t\tjsonObj.sendType = sendType\n        jsonObj.mediaId = api.data.mediaId\n\t}\n    // 链接类型\n    if (sendType == '110'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n        jsonObj.title = title\n        jsonObj.mediaId = api.data.mediaId\n        jsonObj.url = url\n\t}\n    // markdown类型(markdown)\n    if (sendType == '80'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n        jsonObj.title = title\n\t}\n    // 卡片跳转(actionCard)\n\tif (sendType == '120'){\n\t\tjsonObj.title = title\n        jsonObj.content = content\n        jsonObj.btnOrientation = api.data.btnOrientation\n        jsonObj.btns = JSON.stringify(api.data.btns)\n        jsonObj.sendType = sendType\n\t}    \n    // OA(actionCard)\n    if (sendType == '130'){\n\t    // 头部\n        var head = {}\n        head.bgcolor = api.data.dingDingOaHeadBgColor\n        head.text = api.data.dingDingOaHeadTitle\n        jsonObj.dingDingOaHead = head\n        // body\n        var body = {}\n        body.title = api.data.dingDingOaTitle\n        body.content = api.data.dingDingOaContent\n        body.image = api.data.mediaId\n        body.author = api.data.dingDingOaAuthor\n        jsonObj.dingDingOaBody = body\n        // 通用\n        jsonObj.sendType = sendType\n        jsonObj.url = url\n\t}\n}\n// 飞书群机器人\nif (api.data.sendChannel == '110'){\n    // 文本类型\n    if (sendType == '10'){\n\t\tjsonObj.content = content\n        jsonObj.sendType = sendType\n\t}\n    // 通用\n    jsonObj.sendType = sendType\n    jsonObj.url = url\n}\napi.data.msgContent = JSON.stringify(jsonObj)\nreturn api;\n",
+        "data": {
+          "name": "${name}",
+          "idType": "${idType}",
+          "msgType": "${msgType}",
+          "templateType": "${templateType}",
+          "expectPushTime": "${expectPushTime}",
+          "proposer": "${proposer}",
+          "sendChannel": "${sendChannel}",
+          "sendAccount": "${sendAccount}",
+          "timedSendCrowdFilePath": "${timedSendCrowdFilePath}",
+          "shieldType": "${shieldType}",
+          "msgContent": "{\"content\":\"${content}\",\"url\":\"${url}\",\"title\":\"${title}\",\"sendType\":\"${sendType}\",\"picUrl\":\"${picUrl}\",\"localFilePath\":\"${localFilePath}\"}",
+          "id": "${id}",
+          "flowId": "${flowId}",
+          "msgStatus": "${msgStatus}",
+          "auditStatus": "${auditStatus}",
+          "creator": "${creator}",
+          "updator": "${updator}",
+          "team": "${team}",
+          "auditor": "${auditor}",
+          "deduplicationTime": "${deduplicationTime}",
+          "isNightShield": "${isNightShield}",
+          "created": "${created}",
+          "updated": "${updated}",
+          "feedCards": "${feedCards}",
+          "btnOrientation": "${btnOrientation}",
+          "btns": "${btns}",
+          "mediaId": "${mediaId}",
+          "duration": "${duration}",
+          "dingDingOaHeadTitle": "${dingDingOaHeadTitle}",
+          "dingDingOaHeadBgColor": "${dingDingOaHeadBgColor}",
+          "dingDingOaTitle": "${dingDingOaTitle}",
+          "dingDingOaContent": "${dingDingOaContent}",
+          "dingDingOaAuthor": "${dingDingOaAuthor}",
+          "officialAccountParam": "${officialAccountParam}",
+          "templateId": "${templateId}",
+          "path": "${path}",
+          "miniProgramId": "${miniProgramId}",
+          "linkType": "${linkType}",
+          "page": "${page}",
+          "miniProgramParam": "${miniProgramParam}",
+          "md5": "${md5}",
+          "base64": "${base64}",
+          "articles": "${articles}",
+          "description": "${description}"
+        }
+      },
+      "initApi": "/messageTemplate/query/${params.id}"
+    }
+  ],
+  "toolbar": [
+    {
+      "type": "button",
+      "actionType": "link",
+      "link": "/crud/list",
+      "label": "返回列表"
+    }
+  ],
+  "messages": {},
+  "style": {},
+  "bodyClassName": "p-lg p-t-lg p-r-lg p-b-lg p-l-lg m-none m-l-lg m-b-lg m-r-lg m-t-lg m-lg b-5x b-dark r-3x text-dark bg-white w-full font-bold text-lg"
+}

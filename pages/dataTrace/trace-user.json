@@ -1,0 +1,72 @@
+{
+  "type": "page",
+  "title": "「用户维度数据查询」",
+  "body": [
+    {
+      "title": "查询条件「仅支持查询当天用户维度数据」",
+      "type": "form",
+      "target": "my_crud",
+      "submitText": "",
+      "body": [
+        {
+          "type": "input-text",
+          "label": "用户ID",
+          "name": "receiver",
+          "addOn": {
+            "type": "submit",
+            "label": "",
+            "icon": "https://suda.cdn.bcebos.com/images%2F2021-01%2Fsearch.svg",
+            "level": "light"
+          },
+          "size": "lg",
+          "mode": "inline",
+          "description": "",
+          "placeholder": "请输入「用户ID」",
+          "require": true
+        },
+        {
+          "type": "static",
+          "value": "「用户ID」类型「点击放大镜查看」",
+          "popOver": {
+            "body": {
+              "type": "tpl",
+              "tpl": "<font color=\"#28a745\">「手机号」➢ 135xxxx3078</br><font color=\"#990000\">「邮箱地址」➢ 117xxxx183@qq.com</font></br><font color=\"#6d28d9\">「微信小程序」➢ o5FIx4xxxxxRPgf-g2jxxxxxf0Kg「openId」<br>「微信服务号」➢ ozQTxxxxxUg2CTE06MgxxxxxY1xk「openId」</font>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "crud",
+      "name": "my_crud",
+      "api": {
+        "url": "/trace/user",
+        "method": "post",
+        "data": {
+          "page": "${page}",
+          "perPage": "${perPage}",
+          "receiver": "${receiver}",
+          "creator": "${ls:phone}"
+        }
+      },
+      "columns": [
+        {
+          "name": "businessId",
+          "label": "业务ID"
+        },
+        {
+          "name": "title",
+          "label": "消息模板名"
+        },
+        {
+          "name": "channelType",
+          "label": "发送渠道类型"
+        },
+        {
+          "name": "detail",
+          "label": "发送细节"
+        }
+      ]
+    }
+  ]
+}

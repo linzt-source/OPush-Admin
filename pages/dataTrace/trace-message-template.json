@@ -1,0 +1,68 @@
+{
+  "type": "page",
+  "title": "「消息模板维度数据查询」",
+  "body": [
+    {
+      "type": "form",
+      "title": "查询条件「支持查询30天内消息模板维度数据」",
+      "target": "chart1",
+      "reload": "chart1",
+      "className": "m-b",
+      "body": [
+        {
+          "type": "input-text",
+          "label": "模板ID「当天」/ 业务ID「非当天」",
+          "name": "name",
+          "addOn": {
+            "type": "submit",
+            "label": "",
+            "icon": "https://suda.cdn.bcebos.com/images%2F2021-01%2Fsearch.svg",
+            "level": "light"
+          },
+          "size": "lg",
+          "mode": "inline",
+          "description": "",
+          "placeholder": "请输入「模板ID」/「业务ID」"
+        },
+        {
+          "type": "static",
+          "value": "「业务ID」格式说明「点击放大镜查看」",
+          "popOver": {
+            "body": {
+              "type": "tpl",
+              "tpl": "<font color=\"#28a745\">业务ID ➢ 模板类型 + 模板ID + 当天日期「固定16位」</br><font color=\"#990000\">➢ 2000000820230331</font></br><font color=\"#6d28d9\">&nbsp&nbsp&nbsp&nbsp&nbsp前2位「模板类型」➢ 10 定时「后台定时调用」 20 实时「接口实时调用」</br>&nbsp&nbsp&nbsp&nbsp&nbsp中间6位「模板ID」➢ 000008「不足6位则前面补0」</br>&nbsp&nbsp&nbsp&nbsp&nbsp后8位「下发日期」➢ 20230331</font></font>"
+            }
+          }
+        }
+      ],
+      "actions": []
+    },
+    {
+      "type": "grid",
+      "className": "m-t-lg",
+      "columns": [
+        {
+          "body": [
+            {
+              "type": "chart",
+              "name": "chart1",
+              "initFetch": false,
+              "replaceChartOption": true,
+              "clearPersistDataAfterSubmit": true,
+              "api": {
+                "url": "/trace/messageTemplate",
+                "method": "post",
+                "data": {
+                  "page": "${page}",
+                  "perPage": "${perPage}",
+                  "businessId": "${name}",
+                  "creator": "${ls:phone}"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

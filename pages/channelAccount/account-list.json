@@ -1,0 +1,179 @@
+{
+  "type": "page",
+  "title": "「渠道账号列表」",
+  "body": [
+    {
+      "type": "crud",
+      "api": "/account/list?page=${page}&perPage=${perPage}&sendChannel=${sendChannelSearch}",
+      "bodyClassName": "panel-default",
+      "syncLocation": false,
+      "name": "sample",
+      "footerToolbar": [
+        "switch-per-page",
+        "pagination"
+      ],
+      "filter": {
+        "type": "group",
+        "title": "「检索条件」",
+        "submitText": "",
+        "gap": "lg",
+        "body": [
+          {
+            "type": "select",
+            "name": "sendChannelSearch",
+            "label": "发送渠道「用户提供」",
+            "options": [
+              {
+                "label": "---",
+                "value": ""
+              },
+              {
+                "label": "PUSH通知栏",
+                "value": "20",
+                "visibleOn": "0"
+              },
+              {
+                "label": "微信小程序「订阅消息」",
+                "value": "60"
+              },
+              {
+                "label": "微信服务号「模板消息」",
+                "value": "50",
+                "visibleOn": "0"
+              },
+              {
+                "label": "企业微信「应用消息」",
+                "value": "70"
+              },
+              {
+                "label": "钉钉「群机器人」",
+                "value": "80",
+                "visibleOn": "0"
+              },
+              {
+                "label": "钉钉「工作消息」",
+                "value": "90",
+                "visibleOn": "0"
+              },
+              {
+                "label": "企业微信「群机器人」",
+                "value": "100",
+                "visibleOn": "0"
+              },
+              {
+                "label": "飞书「群机器人」",
+                "value": "110",
+                "visibleOn": "0"
+              }
+            ],
+            "size": "md"
+          },
+          {
+            "label": "",
+            "type": "submit",
+            "level": "light",
+            "icon": "https://suda.cdn.bcebos.com/images%2F2021-01%2Fsearch.svg"
+          },
+          {
+            "label": "重置",
+            "type": "reset",
+            "level": "warning"
+          }
+        ]
+      },
+      "bulkActions": [
+        {
+          "label": "批量删除",
+          "type": "button",
+          "level": "danger",
+          "actionType": "ajax",
+          "api": "delete:/account/delete/$ids",
+          "confirmText": "您确定进行批量删除操作吗?"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "label": "ID",
+          "width": 20,
+          "sortable": true
+        },
+        {
+          "name": "name",
+          "label": "账号名"
+        },
+        {
+          "name": "sendChannel",
+          "label": "发送渠道",
+          "type": "mapping",
+          "map": {
+            "20": "PUSH通知栏",
+            "30": "短信",
+            "40": "邮箱",
+            "50": "微信服务号「模板消息」",
+            "60": "微信小程序「订阅消息」",
+            "70": "企业微信「应用消息」",
+            "80": "钉钉「群机器人」",
+            "90": "钉钉「工作消息」",
+            "100": "企业微信「机器人」",
+            "110": "飞书「机器人」"
+          }
+        },
+        {
+          "name": "accountConfig",
+          "label": "账号配置"
+        },
+        {
+          "type": "operation",
+          "label": "操作",
+          "width": "",
+          "buttons": [
+            {
+              "type": "button-group",
+              "tiled": true,
+              "buttons": [
+                {
+                  "type": "button",
+                  "label": "修改",
+                  "level": "info",
+                  "actionType": "link",
+                  "link": "/account/${id}/edit"
+                },
+                {
+                  "type": "button",
+                  "label": "删除",
+                  "level": "danger",
+                  "actionType": "ajax",
+                  "confirmText": "您确认要删除?",
+                  "api": "delete:/account/delete/$id"
+                }
+              ]
+            }
+          ],
+          "placeholder": "-",
+          "fixed": "right"
+        }
+      ],
+      "affixHeader": true,
+      "columnsTogglable": "auto",
+      "placeholder": "暂无数据",
+      "tableClassName": "table-db table-striped",
+      "headerClassName": "crud-table-header",
+      "footerClassName": "crud-table-footer",
+      "toolbarClassName": "crud-table-toolbar",
+      "combineNum": 0
+    }
+  ],
+  "toolbar": [
+    {
+      "type": "button",
+      "actionType": "link",
+      "link": "/account/new",
+      "label": "新增",
+      "icon": "fa fa-plus",
+      "primary": true
+    }
+  ],
+  "remark": null,
+  "name": "page-demo"
+}
